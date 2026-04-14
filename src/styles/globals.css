@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f9fafb;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* OTP input styling */
+.otp-input {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+  background: white;
+  color: #111827;
+}
+
+.otp-input:focus {
+  border-color: #10b981;
+}
+
+.otp-input.filled {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
