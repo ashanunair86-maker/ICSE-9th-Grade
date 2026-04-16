@@ -1,4 +1,6 @@
 'use client'
+import InteractiveModules from '@/components/InteractiveModules'
+import { ALL_MODULES } from '@/components/InteractiveModules'
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
@@ -14,7 +16,7 @@ export default function QuizPage() {
 
   const [lesson, setLesson]     = useState<any>(null)
   const [session, setSession]   = useState<QuizSession | null>(null)
-  const [screen, setScreen]     = useState<'loading'|'intro'|'quiz'|'complete'>('loading')
+  const [screen, setScreen]     = useState<'loading'|'intro'|'modules'|'quiz'|'complete'>('loading')
   const [chosen, setChosen]     = useState<number | null>(null)   // null = not answered yet
   const [correct, setCorrect]   = useState(false)
   const [userId, setUserId]     = useState('')
@@ -89,13 +91,19 @@ export default function QuizPage() {
           </div>
         )}
       </div>
-      <button onClick={() => setScreen('quiz')}
+      <button onClick={() => setScreen(lesson?.chapter_id && ALL_MODULES[lesson.chapter_id] ? 'modules' : 'quiz')}
         className="w-full py-4 bg-emerald-500 text-white font-black text-lg rounded-2xl shadow-lg active:scale-95 transition-all">
         Start questions →
       </button>
     </div>
   )
-
+  if (screen === 'modules' && lesson?.chapter_id && ALL_MODULES[lesson.chapter_id]) return (
+    <InteractiveModules
+      moduleData={{ chapterId: lesson.chapter_id, ...ALL_MODULES[lesson.chapter_id] }}
+      onComplete={() => setScreen('quiz')}
+      standalone={false}
+    />
+  )
   if (screen === 'complete' && session) {
     const s = summary(session)
     const pct = Math.round(s.correct / Math.max(s.total, 1) * 100)
